@@ -173,10 +173,9 @@
 
     var metaText = '';
     if (data.marketDate) {
-      metaText = '기준 ' + data.marketDate;
-      if (data.generatedAtText && data.generatedAtText.length >= 16) {
-        metaText += ' ' + data.generatedAtText.substring(11, 16);
-      }
+      var md = String(data.marketDate);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(md)) md = md.slice(5);
+      metaText = md + (data.generatedAtText && data.generatedAtText.length >= 16 ? ' ' + data.generatedAtText.substring(11, 16) : '') + ' 기준';
     }
     meta.textContent = metaText;
     wrap.hidden = false;
@@ -201,12 +200,15 @@
 
   function fmtClockShort(ts) {
     try {
-      return new Intl.DateTimeFormat('ko-KR', {
+      var parts = new Intl.DateTimeFormat('ko-KR', {
         timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
-      }).format(new Date(ts));
+      }).formatToParts(new Date(ts));
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      return map.month + '-' + map.day + ' ' + map.hour + ':' + map.minute;
     } catch (e) {
       var d = new Date(ts);
-      return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+      return (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
     }
   }
 
