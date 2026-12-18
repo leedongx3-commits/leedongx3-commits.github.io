@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="AI 비서실, 내 보드, 한국 주식 수급 대시보드, 연금·담보비율 시뮬레이터로 바로 이동하는 개인 통합 포털 홈" />
+  <meta name="robots" content="noindex" />
+  <title>통합 포털 홈</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#0b0e14" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🏠</span>
+        <div class="brand-text">
+          <span class="eyebrow">MY WORKSPACE HUB</span>
+          <h1>통합 포털 홈</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="gh-link" href="https://github.com/leedongx3-commits/leedongx3-commits.github.io" target="_blank" rel="noopener" title="GitHub 저장소">GitHub</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 오늘의 시장 미니 티커 (kr-stock-brief/data/latest.json, 실패 시 조용히 숨김) -->
+  <div id="ticker-wrap" class="ticker-wrap" hidden>
+    <a class="ticker" href="https://leedongx3-commits.github.io/kr-stock-brief/" title="한국 주식 수급 대시보드로 이동">
+      <span class="ticker-brand">📊 오늘의 시장</span>
+      <span id="ticker-items" class="ticker-items"></span>
+      <span id="ticker-meta" class="ticker-meta"></span>
+    </a>
+  </div>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-date" id="hero-date">—</p>
+      <h2 id="hero-title">필요한 도구를 한곳에서</h2>
+      <p class="hero-sub">이 페이지 하나만 북마크해 두면 됩니다. 아래 카드를 누르면 바로 이동합니다.</p>
+    </section>
+
+    <!-- 웹앱 바로가기 -->
+    <section aria-labelledby="h-apps">
+      <div class="section-head">
+        <h2 id="h-apps">내 웹앱</h2>
+        <span class="section-note">4개 · GitHub Pages</span>
+      </div>
+      <div class="app-grid">
+        <a class="app-card ac-violet" href="https://leedongx3-commits.github.io/ai-office-web/">
+          <span class="app-icon" aria-hidden="true">🤖</span>
+          <span class="app-body">
+            <span class="app-title">AI 비서실</span>
+            <span class="app-desc">뮤즈·피클 회의 대화방과 중계 상태를 확인하는 대시보드</span>
+            <span class="app-url">leedongx3-commits.github.io/ai-office-web</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="app-card ac-amber" href="https://leedongx3-commits.github.io/my-boards-web/">
+          <span class="app-icon" aria-hidden="true">🗂</span>
+          <span class="app-body">
+            <span class="app-title">내 보드</span>
+            <span class="app-desc">업무·생활·사생활 노트를 보드별로 정리하는 개인 보드</span>
+            <span class="app-url">leedongx3-commits.github.io/my-boards-web</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="app-card ac-emerald" href="https://leedongx3-commits.github.io/kr-stock-brief/">
+          <span class="app-icon" aria-hidden="true">📊</span>
+          <span class="app-body">
+            <span class="app-title">한국 주식 수급 대시보드</span>
+            <span class="app-desc">코스피·코스닥, 원/달러, 투자자별 수급과 주요 종목 일일 요약</span>
+            <span class="app-url">leedongx3-commits.github.io/kr-stock-brief</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="app-card ac-sky" href="https://leedongx3-commits.github.io/pension-sim-web/">
+          <span class="app-icon" aria-hidden="true">💼</span>
+          <span class="app-body">
+            <span class="app-title">연금·담보비율 시뮬레이터</span>
+            <span class="app-desc">담보대출 방어 시나리오와 퇴직연금 70:30 리밸런싱 계산</span>
+            <span class="app-url">leedongx3-commits.github.io/pension-sim-web</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 빠른 메모 · 북마크 링크 -->
+    <section class="tools" aria-labelledby="h-tools">
+      <div class="section-head">
+        <h2 id="h-tools">빠른 메모 · 북마크</h2>
+        <span class="section-note">이 브라우저에만 저장</span>
+      </div>
+      <div class="tools-grid">
+        <article class="tool-card" aria-labelledby="h-memo">
+          <div class="tool-head">
+            <h3 id="h-memo">📝 빠른 메모</h3>
+            <span id="memo-status" class="save-status" aria-live="polite">저장된 메모 없음</span>
+          </div>
+          <textarea id="memo-input" class="memo-input" rows="7" placeholder="오늘의 할 일, 아이디어, 잊지 말아야 할 것…" aria-label="빠른 메모"></textarea>
+          <div class="tool-foot">
+            <span id="memo-count" class="muted">0자</span>
+            <button type="button" id="memo-clear" class="btn-ghost btn-sm">메모 지우기</button>
+          </div>
+        </article>
+
+        <article class="tool-card" aria-labelledby="h-links">
+          <div class="tool-head">
+            <h3 id="h-links">🔖 북마크 링크</h3>
+            <span id="links-count" class="save-status">0개</span>
+          </div>
+          <form id="link-form" class="link-form" autocomplete="off">
+            <input id="link-name" class="text-input" type="text" maxlength="40" placeholder="이름 (예: 사내 위키)" aria-label="링크 이름" />
+            <input id="link-url" class="text-input" type="text" inputmode="url" maxlength="500" placeholder="주소 (예: example.com/page)" aria-label="링크 주소" />
+            <button type="submit" class="btn-primary">추가</button>
+          </form>
+          <p id="link-error" class="form-error" role="alert" hidden></p>
+          <ul id="link-list" class="link-list" aria-live="polite"></ul>
+          <p id="link-empty" class="empty-state">아직 추가한 링크가 없습니다. 자주 쓰는 주소를 적어 두면 여기서 바로 열 수 있습니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>통합 포털 홈 · <a href="https://github.com/leedongx3-commits/leedongx3-commits.github.io" target="_blank" rel="noopener">GitHub 소스</a> · 서버비 0원 (GitHub Pages)</p>
+    <p class="footer-sub">메모·북마크·테마 설정은 이 기기의 브라우저(localStorage)에만 저장됩니다.</p>
+  </footer>
+
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
