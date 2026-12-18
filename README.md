@@ -14,7 +14,7 @@
 | 구역 | 내용 |
 |---|---|
 | 오늘의 시장 미니 티커 | 같은 오리진의 `/kr-stock-brief/data/latest.json`을 읽어 코스피·코스닥·원/달러·외국인/기관 수급(코스피)을 표시. 실패하면 조용히 숨김 |
-| 내 웹앱 4개 | 🤖 AI 비서실 · 🗂 내 보드 · 📊 한국 주식 수급 대시보드 · 💼 연금·담보비율 시뮬레이터 바로가기 |
+| 내 웹앱 5개 | 🤖 AI 비서실 · 🗂 내 보드 · 📊 한국 주식 시황·수급 대시보드 · 🧾 엔젤투자 절세 계산기 · 💼 연금·담보비율 시뮬레이터 바로가기 |
 | 빠른 메모 | 자동 저장 textarea (입력 후 0.3초 디바운스, 두 번 눌러 지우기) |
 | 북마크 링크 | 이름·주소를 추가해 새 탭으로 열기, 삭제, 최대 30개 |
 
@@ -27,7 +27,8 @@
 |---|---|
 | AI 비서실 | https://leedongx3-commits.github.io/ai-office-web/ |
 | 내 보드 | https://leedongx3-commits.github.io/my-boards-web/ |
-| 한국 주식 수급 대시보드 | https://leedongx3-commits.github.io/kr-stock-brief/ |
+| 한국 주식 시황·수급 대시보드 | https://leedongx3-commits.github.io/kr-stock-brief/ |
+| 🧾 엔젤투자 절세 계산기 | https://leedongx3-commits.github.io/angel-tax-web/ |
 | 연금·담보비율 시뮬레이터 | https://leedongx3-commits.github.io/pension-sim-web/ |
 
 ## 파일 구성
