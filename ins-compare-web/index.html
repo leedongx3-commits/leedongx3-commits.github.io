@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="보험사 상품 종합 비교 — 실손의료보험 세대별 구조, 암보험, 건강·종합보험, 자동차보험 다이렉트, 갱신 vs 비갱신 계산기, 상담 체크리스트, 나이·성별 즉시 비교기와 견적 금액 비교 보드. 모든 데이터는 이 브라우저에만 저장됩니다." />
+  <title>보험사 상품 종합 비교 — 실손 · 암 · 건강 · 자동차 다이렉트</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A5%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+  <meta name="theme-color" content="#0b0e14" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🏥</span>
+        <div class="brand-text">
+          <span class="eyebrow">INSURANCE COMPARE HUB</span>
+          <h1>보험사 상품 종합 비교</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="gh-link portal-link" href="https://leedongx3-commits.github.io/" title="통합 포털 홈으로 이동">🏠 포털 홈</a>
+        <a class="gh-link" href="https://github.com/leedongx3-commits/leedongx3-commits.github.io/tree/main/ins-compare-web" target="_blank" rel="noopener" title="GitHub 소스 보기">GitHub</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <p class="hero-date" id="hero-date">기준일 —</p>
+        <span class="asof-pill">공시·상품구조 참고용 · 실제 보험료·인수심사는 개인별 상이</span>
+      </div>
+      <h2 id="hero-title">실손 · 암 · 건강 · 자동차보험, 한 화면에서 비교</h2>
+      <p class="hero-sub">나이·성별만 넣으면 공시 기준과 참고 범위를 구분해 회사별로 비교합니다. 실제 설계 견적을 입력하면 이 기기에서 확정 비교표가 됩니다. <b>서버비 0원 · 개인정보 전송 없음.</b></p>
+      <div class="hero-pills">
+        <span class="pill">🔒 입력값은 이 브라우저(localStorage)에만 저장</span>
+        <span class="pill">📑 공시·보도자료 출처 표기</span>
+        <span class="pill">📱 모바일·PC 반응형</span>
+      </div>
+      <p class="disclaimer"><b>면책 안내:</b> 이 앱은 보험상품 추천·중개·권유가 아닌 공시·상품구조 참고 자료입니다. 금액은 가입 시점·나이·성별·건강상태·특약·채널·보험사 인수심사에 따라 달라지며, 실제 가입 전 보험다모아·각 사 공시실·설계 전산에서 반드시 확인하세요.</p>
+    </section>
+
+    <!-- ===================== 최상단: 나이·성별 즉시 비교기 ===================== -->
+    <section class="instant" id="instant" aria-labelledby="h-instant">
+      <div class="instant-head">
+        <h2 id="h-instant"><span aria-hidden="true">⚡</span> 나이·성별 즉시 비교기</h2>
+        <span class="instant-badge">입력 즉시 실시간 반영</span>
+      </div>
+
+      <div class="instant-controls">
+        <div class="ic-block ic-age">
+          <label class="ic-label" for="ic-age-num">만 나이 <span class="muted">(20~75세)</span></label>
+          <div class="age-row">
+            <input type="number" id="ic-age-num" min="20" max="75" step="1" value="40" inputmode="numeric" aria-label="만 나이" />
+            <input type="range" id="ic-age-range" min="20" max="75" step="1" value="40" aria-label="나이 슬라이더" />
+          </div>
+          <div class="chip-row" id="ic-age-chips" role="group" aria-label="빠른 나이 선택">
+            <button type="button" class="chip" data-age="20">20세</button>
+            <button type="button" class="chip" data-age="30">30세</button>
+            <button type="button" class="chip is-active" data-age="40">40세</button>
+            <button type="button" class="chip" data-age="50">50세</button>
+            <button type="button" class="chip" data-age="60">60세</button>
+            <button type="button" class="chip" data-age="70">70세</button>
+          </div>
+        </div>
+
+        <div class="ic-block">
+          <span class="ic-label">성별</span>
+          <div class="segmented" id="ic-gender" role="radiogroup" aria-label="성별">
+            <button type="button" class="seg is-active" data-gender="M" role="radio" aria-checked="true">남성</button>
+            <button type="button" class="seg" data-gender="F" role="radio" aria-checked="false">여성</button>
+          </div>
+          <span class="ic-label" style="margin-top:10px">심사 유형</span>
+          <div class="segmented" id="ic-uw" role="radiogroup" aria-label="심사 유형">
+            <button type="button" class="seg is-active" data-uw="health" role="radio" aria-checked="true">건강체(표준체)</button>
+            <button type="button" class="seg" data-uw="simple" role="radio" aria-checked="false">유병력자(간편)</button>
+            <button type="button" class="seg" data-uw="both" role="radio" aria-checked="false">둘 다 나란히</button>
+          </div>
+        </div>
+
+        <div class="ic-block">
+          <span class="ic-label">상품군</span>
+          <div class="segmented seg-wrap" id="ic-group" role="radiogroup" aria-label="상품군">
+            <button type="button" class="seg is-active" data-group="all" role="radio" aria-checked="true">전체</button>
+            <button type="button" class="seg" data-group="silson" role="radio" aria-checked="false">실손</button>
+            <button type="button" class="seg" data-group="cancer" role="radio" aria-checked="false">암</button>
+            <button type="button" class="seg" data-group="health" role="radio" aria-checked="false">건강·종합</button>
+            <button type="button" class="seg" data-group="auto" role="radio" aria-checked="false">자동차 참고</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-box" role="note">
+        <b>투명 안내</b> · 정적 웹앱은 각 보험사 실시간 전산(본인인증/캡차)에 직접 접속할 수 없습니다. 아래는
+        <span class="badge badge-actual">🟢 실제 입력</span>
+        <span class="badge badge-official">🔵 공시 기준</span>
+        <span class="badge badge-est">🟡 참고 범위(추정)</span>
+        를 구분해 표시합니다. 실제 설계 금액을 입력·저장하면 해당 나이·성별의 <b>확정 비교표</b>로 즉시 반영됩니다.
+      </div>
+
+      <div class="instant-actions">
+        <a class="btn btn-official" href="https://e-insmarket.or.kr/" target="_blank" rel="noopener">🛒 보험다모아에서 실제 조회</a>
+        <a class="btn btn-ghost" href="https://kpub.knia.or.kr/" target="_blank" rel="noopener">📑 손해보험협회 공시실</a>
+        <a class="btn btn-ghost" href="https://pub.insure.or.kr/" target="_blank" rel="noopener">📘 생명보험협회 공시실</a>
+        <span class="instant-meta" id="ic-meta"></span>
+      </div>
+
+      <p class="instant-cond" id="ic-cond"></p>
+
+      <div id="ic-summary" class="ic-summary"></div>
+
+      <div class="table-wrap" id="ic-table-wrap">
+        <table class="data-table ic-table" id="ic-table" aria-label="나이·성별 즉시 비교 결과"></table>
+      </div>
+      <p class="empty-state" id="ic-empty" hidden></p>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>회사별 순위 막대차트</h3>
+          <span class="muted" id="ic-chart-note">공시 기준·참고 범위 구분 표시</span>
+        </div>
+        <div id="ic-chart" class="bar-list" role="img" aria-label="회사별 월 보험료 비교 막대차트"></div>
+      </div>
+
+      <details class="method">
+        <summary>계산·추정 방법과 한계 보기</summary>
+        <div id="ic-method" class="method-body"></div>
+      </details>
+    </section>
+
+    <!-- ===================== 탭 내비 ===================== -->
+    <nav class="tabs" id="tabs" aria-label="보험 비교 탭">
+      <button type="button" class="tab is-active" data-tab="company" role="tab" aria-selected="true">🏢 회사별 비교</button>
+      <button type="button" class="tab" data-tab="silson" role="tab" aria-selected="false">🩺 실손의료보험</button>
+      <button type="button" class="tab" data-tab="cancer" role="tab" aria-selected="false">🎗️ 암보험</button>
+      <button type="button" class="tab" data-tab="health" role="tab" aria-selected="false">💊 건강·종합보험</button>
+      <button type="button" class="tab" data-tab="auto" role="tab" aria-selected="false">🚗 자동차 다이렉트</button>
+      <button type="button" class="tab" data-tab="calc" role="tab" aria-selected="false">📈 갱신 vs 비갱신</button>
+      <button type="button" class="tab" data-tab="quote" role="tab" aria-selected="false">💰 금액 비교·상담</button>
+    </nav>
+
+    <!-- ===================== 탭 1: 회사별 비교 ===================== -->
+    <section class="panel-view is-active" id="panel-company" role="tabpanel" aria-label="회사별 비교">
+      <div class="section-head">
+        <h2>🏢 회사별 비교</h2>
+        <span class="section-note" id="company-count">—</span>
+      </div>
+      <p class="lead">2026년 12월 기준 영업 중인 손해보험사·생명보험사를 한눈에 비교합니다. 체크한 보험사(최대 3곳)를 나란히 비교하고, 회사 카드를 누르면 상세와 내가 입력한 견적까지 함께 볼 수 있습니다.</p>
+
+      <div class="toolbar">
+        <div class="segmented" id="company-type" role="radiogroup" aria-label="업권 필터">
+          <button type="button" class="seg is-active" data-type="all" role="radio" aria-checked="true">전체</button>
+          <button type="button" class="seg" data-type="손보" role="radio" aria-checked="false">손해보험사</button>
+          <button type="button" class="seg" data-type="생보" role="radio" aria-checked="false">생명보험사</button>
+        </div>
+        <input type="search" id="company-search" class="text-input search-input" placeholder="보험사·상품명 검색 (예: 간편, 농협)" aria-label="보험사 검색" />
+        <div class="segmented view-toggle" id="company-view" aria-label="보기 방식">
+          <button type="button" class="seg is-active" data-view="cards">카드</button>
+          <button type="button" class="seg" data-view="matrix">매트릭스</button>
+        </div>
+      </div>
+
+      <div id="company-compare-bar" class="compare-bar" hidden>
+        <span id="company-compare-text">비교할 보험사를 선택하세요</span>
+        <button type="button" class="btn btn-primary btn-sm" id="company-compare-open">선택한 회사 나란히 비교</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="company-compare-clear">선택 해제</button>
+      </div>
+
+      <div id="company-cards" class="company-grid"></div>
+
+      <div id="company-matrix-wrap" class="table-wrap" hidden>
+        <table class="data-table" id="company-matrix" aria-label="보험사 종합 매트릭스"></table>
+      </div>
+      <p class="empty-state" id="company-empty" hidden>조건에 맞는 보험사가 없습니다.</p>
+    </section>
+
+    <!-- ===================== 탭 2: 실손의료보험 ===================== -->
+    <section class="panel-view" id="panel-silson" role="tabpanel" aria-label="실손의료보험">
+      <div class="section-head">
+        <h2>🩺 실손의료보험</h2>
+        <span class="section-note">2026-12 기준 · 5세대 시행(2026-05-06)</span>
+      </div>
+
+      <div class="callout callout-alert">
+        <h3>📌 2026년 5세대 실손 — 시행 확인</h3>
+        <p><b>2026년 5월 6일부터</b> 16개 보험회사(손보 9개사·생보 7개사, 신한EZ손보는 6월 1일)에서 5세대 실손을 판매합니다. 보험료는 <b>4세대 대비 약 30%</b>, 1·2세대 대비 50% 이상 저렴하며, 기본계약(급여)+특약1(중증)만 가입하면 4세대 대비 약 50% 수준입니다. <a href="https://www.fsc.go.kr/no010101/86831" target="_blank" rel="noopener">금융위원회 보도자료(2026-05-06)</a></p>
+        <ul class="bullet">
+          <li><b>급여</b>: 입원 20% 유지, 통원은 Max[건강보험 본인부담률, 20%, 1·2만원]로 연동. 임신·출산·발달장애 급여 의료비 신규 보장.</li>
+          <li><b>비급여 중증(특약1)</b>: 한도 연 5,000만원·자기부담 30% 유지 + 상급종합·종합병원 입원 연간 자기부담 상한 <b>500만원</b> 신설.</li>
+          <li><b>비급여 비중증(특약2)</b>: 한도 <b>1,000만원</b>·자기부담 <b>50%</b>(통원 Max[50%, 5만원]), 병·의원 입원 회당 300만원. 근골격계 물리치료(도수치료 등)·체외충격파·비급여 주사제·미등재 신의료기술은 보장 제외.</li>
+          <li>특약1·특약2 <b>선별가입</b> 가능. 비중증은 할인·할증(보험금 100/150/300만원→+100/200/300%) 및 2년 무사고 할인 10% 적용, 중증은 제외.</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-h">1~5세대 구조 비교</h3>
+      <div class="table-wrap">
+        <table class="data-table gen-table" id="silson-gen-table" aria-label="실손 세대별 비교"></table>
+      </div>
+      <p class="source-line" id="silson-gen-source"></p>
+
+      <h3 class="sub-h">2026년 11월 시행 — 초기 실손 가입자 부담 경감 제도</h3>
+      <div id="silson-nov" class="card-row"></div>
+
+      <h3 class="sub-h">5세대 실손 — 회사별 공시 보험료 (40세 기준, 확인된 금액만)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="silson5-table" aria-label="5세대 실손 회사별 공시 보험료"></table>
+      </div>
+      <p class="source-line" id="silson5-source"></p>
+
+      <h3 class="sub-h">공시 기준 5세대 실손 보험료 범위(나이·성별)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="silson-range-table" aria-label="5세대 실손 연령·성별 공시 범위"></table>
+      </div>
+      <p class="source-line">출처: 금융뷰(2026-09-26), 생·손보협회 공시 2026-09-01 기준 · 60세는 뱅크샐러드 2026-07 시산 기준.</p>
+
+      <h3 class="sub-h">유병력자 실손 vs 5세대 실손 (같은 회사 예시)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="simple-silson-compare"></table>
+      </div>
+      <p class="source-line">출처: 복함노트 · 상해급수 2급 가정 월 보험료 예시. 유병력자 실손이 5세대 실손의 약 1.6~2.0배.</p>
+
+      <h3 class="sub-h">유병력자 실손 — 회사별 공시 보험료 (2026-07-01 기준, 40세)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="simple-silson-table" aria-label="유병력자 실손 회사별 공시 보험료"></table>
+      </div>
+      <p class="source-line">출처: 금융위원회 실손보험정보 공공데이터(기준일 2026-07-01) · 다이렉트·일반 상품이 함께 있는 경우 최저~최고 범위.</p>
+
+      <h3 class="sub-h">주요 손보사·생보사 실손 비교 경로</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="silson-company-table"></table>
+      </div>
+      <p class="source-line">실손은 같은 세대·같은 표준약관이면 보장이 동일하고 회사별 보험료·갱신 인상률만 다릅니다. 2026-07 기준 5세대 40세 남 최저 농협손보 11,171원 ~ 최고 롯데손보 23,321원(약 2.09배).</p>
+      <div class="link-grid" id="silson-links"></div>
+    </section>
+
+    <!-- ===================== 탭 3: 암보험 ===================== -->
+    <section class="panel-view" id="panel-cancer" role="tabpanel" aria-label="암보험">
+      <div class="section-head">
+        <h2>🎗️ 암보험</h2>
+        <span class="section-note" id="cancer-count">—</span>
+      </div>
+      <p class="lead">주요 손해보험사·생명보험사의 2026년 현재 판매·공시 상품을 사업 특약·갱신 구조·간편심사 기준으로 비교합니다. 체크한 상품(최대 3개)은 나란히 비교함에 담아 비교할 수 있습니다.</p>
+
+      <div class="callout">
+        <h3>암보험 핵심 특약 — 2026년 트렌드</h3>
+        <div class="mini-grid">
+          <div class="mini-card"><b>일반암 vs 유사암·소액암</b><span>갑상선암·제자리암·경계성종양·기타피부암은 '유사암'으로 일반암의 10~20% 지급이 보통. 유방암·전립선암을 소액암으로 분류하는 회사도 있음 → 약관 분류표 확인 필수.</span></div>
+          <div class="mini-card"><b>표적항암·중입자·로봇수술</b><span>중입자방사선 특약 보장액은 약 5,000만원 안팎(삼성생명 최초, 교보·한화생명·KB라이프·신한라이프 등). 표적·면역항암제 특약 보장 한도·횟수 확인.</span></div>
+          <div class="mini-card"><b>전이·재진단·반복 보장</b><span>교보통합암보험 11개 부위 최대 11회, KB 9회주는 암보험Plus 9회, 흥국 8회, 흥국생명 다(多)사랑 3회, 메리츠 4기 암 최대 10억.</span></div>
+          <div class="mini-card"><b>암주요치료비·선지급</b><span>수술·항암약물·항암방사선 치료마다 반복 지급(연 1~5회). 선지급 비율은 현대·DB생명 최대 70%, 메리츠·한화·DB·KB·롯데 50% 수준(삼성화재는 미운영).</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="segmented" id="cancer-type-filter" role="radiogroup" aria-label="보험사 유형 필터">
+          <button type="button" class="seg is-active" data-ctype="all" role="radio" aria-checked="true">전체</button>
+          <button type="button" class="seg" data-ctype="손보" role="radio" aria-checked="false">손보사</button>
+          <button type="button" class="seg" data-ctype="생보" role="radio" aria-checked="false">생보사</button>
+        </div>
+        <div class="segmented seg-wrap" id="cancer-renew-filter" role="radiogroup" aria-label="상품 유형 필터">
+          <button type="button" class="seg is-active" data-renew="all" role="radio" aria-checked="true">유형 전체</button>
+          <button type="button" class="seg" data-renew="비갱신" role="radio" aria-checked="false">비갱신</button>
+          <button type="button" class="seg" data-renew="갱신" role="radio" aria-checked="false">갱신</button>
+          <button type="button" class="seg" data-renew="무해지" role="radio" aria-checked="false">무해지</button>
+          <button type="button" class="seg" data-renew="간편" role="radio" aria-checked="false">간편</button>
+        </div>
+        <input type="search" id="cancer-search" class="text-input search-input" placeholder="상품명·특약 검색" aria-label="암보험 검색" />
+      </div>
+
+      <div id="cancer-compare-bar" class="compare-bar" hidden>
+        <span id="cancer-compare-text">비교할 상품을 선택하세요</span>
+        <button type="button" class="btn btn-primary btn-sm" id="cancer-compare-open">선택한 상품 나란히 비교</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="cancer-compare-clear">선택 해제</button>
+      </div>
+
+      <div id="cancer-cards" class="company-grid"></div>
+      <p class="empty-state" id="cancer-empty" hidden>조건에 맞는 상품이 없습니다.</p>
+
+      <h3 class="sub-h">암보험 회사별 공시 예시 — 40세 남/여 표준 가입 (보장·조건 상이)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="cancer-example-table"></table>
+      </div>
+      <p class="source-line">출처: 서민머니(2026-06-15), 회사 공시 기준 40세 남/여 표준 가입 예시. 상품마다 보장금액·기간·환급구조가 달라 금액만으로 비교하지 마세요. 표준체/간편고지·환급 여부는 비고를 확인.</p>
+
+      <h3 class="sub-h">보험다모아 공시 조회 — 40세 남 · 일반암 1,000만 · 비갱신 80세만기 · 20년납</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="cancer-damoa-table"></table>
+      </div>
+      <p class="source-line">출처: 머니멘토(2026-12-05) · 보험다모아 2026-11-14 조회 결과. 15건 중 14건 온라인 상품, 월 9,590원~16,012원(1.67배). 가격순과 보장범위지수 순은 다를 수 있음.</p>
+
+      <h3 class="sub-h">암주요치료비 (10년·연 1회형, 40세·20년납·100세만기·일반암 1,000만+유사암 200만)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="cancer-treatment-table"></table>
+      </div>
+      <p class="source-line">출처: 보험저널(2026-09-07) — 생보사 일반심사형. 일반암·유사암 한도 단위: 만원. 남/여 합산 보험료(원).</p>
+
+      <h3 class="sub-h">갱신형 vs 비갱신형 vs 무해지(저해지) 환급형</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="cancer-structure-table"></table>
+      </div>
+    </section>
+
+    <!-- ===================== 탭 4: 건강·종합보험 ===================== -->
+    <section class="panel-view" id="panel-health" role="tabpanel" aria-label="건강·종합보험">
+      <div class="section-head">
+        <h2>💊 건강·종합보험</h2>
+        <span class="section-note">2대질환 · 수술비 · 간병/치매 · 간편심사</span>
+      </div>
+
+      <div class="callout">
+        <h3>2대질환(뇌혈관·허혈성심장) — 범위 차이부터 확인</h3>
+        <div class="mini-grid">
+          <div class="mini-card"><b>뇌혈관질환</b><span>뇌출혈, 뇌경색, 지주막하출혈, 뇌혈전증 등. '뇌졸중(뇌출혈·뇌경색)'만 보장하는 상품도 있으니 약관의 질병 분류표 확인.</span></div>
+          <div class="mini-card"><b>허혈성심장질환</b><span>급성심근경색증, 협심증, 관상동맥질환 등. '급성심근경색'만 보장하는 경우와 협심증 전체를 포함하는 경우가 다름.</span></div>
+          <div class="mini-card"><b>회사별 질병군 기준</b><span>뇌·허혈성(삼성·메리츠·한화) / 심뇌혈관(현대) / 순환계 3~5종(DB) / 특정순환계(KB·NH) / 순환계(흥국) — 같은 '2대질환'이라도 범위가 다름.</span></div>
+          <div class="mini-card"><b>치료비 반복형</b><span>2대 주요치료비는 연 1회 지급·10년 보장형이 일반적. 특정급여치료 포함 여부(현대·DB·KB·흥국 포함 / 삼성·메리츠·한화·NH 미포함).</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">손보사 2대 주요치료비 구조 비교 (2026-01)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="two-major-table"></table>
+      </div>
+      <p class="source-line">출처: 보험저널(2026-01-15) — 8개 손보사, 보장기간 10년·연 1회 지급. 한도 단위: 만원.</p>
+
+      <h3 class="sub-h">수술비 — 1~5종 vs 1~7종 vs N대 수술</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="surgery-table"></table>
+      </div>
+
+      <h3 class="sub-h">입원일당 · 간병인 · 치매</h3>
+      <div class="mini-grid">
+        <div class="mini-card"><b>입원일당</b><span>질병·상해 입원 1일당 정액. 상급병실(1인실)/2~3인실·종합병원·상급종합병원 차등 운영. 간호·간병통합서비스 사용일당 별도 특약 가능.</span></div>
+        <div class="mini-card"><b>간병인 사용일당</b><span>간병인이 필요한 입원(6대질환 등) 시 간병인 지원일당·사용일당 보장. KB·메리츠·현대 등 간병·치매 특화 플랜 운영(간병인 만만플랜, KB골든케어 간병보험 등).</span></div>
+        <div class="mini-card"><b>치매</b><span>중증치매(CDR 3점 이상) 진단비 중심. 현대 케어더블암치매보험은 표적치매약물허가치료비(레켐비 등) 최대 1억8천만원 등 치료 중심 보장.</span></div>
+        <div class="mini-card"><b>고령·유병자 특화</b><span>최대 89~90세 가입 상품 다수. 간편심사는 3.0.5~3.10.5로 나뉘며, 70세까지 고액 보장 가능한 상품(메리츠 3.10.5)도 있음.</span></div>
+      </div>
+
+      <h3 class="sub-h">간편심사(유병자) 3.N.5 — 숫자의 의미</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="simple-type-table"></table>
+      </div>
+      <p class="source-line">출처: 핀플랜(2026-12-11), KB 3N5 안내, 뱅크샐러드(2026-07-20), 삼성화재 THE FIT. 청약서 문구·기간은 회사·상품마다 다르므로 반드시 청약서 원문 확인.</p>
+
+      <h3 class="sub-h">건강체(표준체) vs 유병력자(간편심사) 보험료 공개 사례</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="simple-premium-table"></table>
+      </div>
+      <p class="source-line">출처: 넥서스 금융 브리핑(금감원 2024 자료 포함, 2026-08-30), 뱅크샐러드(2026-07-20), AARO(2026-03). 특정 회사·특약·조건의 사례이며 시장 평균이 아닙니다.</p>
+
+      <h3 class="sub-h">손보사 vs 생보사 핵심 차이 한눈에 보기</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="handling-diff-table"></table>
+      </div>
+    </section>
+
+    <!-- ===================== 탭 5: 자동차보험 다이렉트 ===================== -->
+    <section class="panel-view" id="panel-auto" role="tabpanel" aria-label="자동차보험 다이렉트">
+      <div class="section-head">
+        <h2>🚗 자동차보험 다이렉트</h2>
+        <span class="section-note">2026-12 기준 · 10개 손보사 CM</span>
+      </div>
+
+      <div class="callout">
+        <h3>대면 vs 다이렉트(CM), 비교·추천 2.0, 보험다모아 — 한 번에 정리</h3>
+        <div id="auto-notes" class="notes-list"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="segmented seg-wrap" id="auto-filter" role="radiogroup" aria-label="운전자 유형 필터">
+          <!-- JS fills filter buttons -->
+        </div>
+        <input type="search" id="auto-search" class="text-input search-input" placeholder="보험사 검색" aria-label="자동차보험 보험사 검색" />
+      </div>
+
+      <p class="source-line">2026년 12월 현재 다이렉트 자동차보험을 운영하는 손해보험사 10개사(+캐롯은 한화 브랜드). MG손해보험은 2025-09-04 계약이 예별손해보험으로 이전돼 신규 가입 불가.</p>
+
+      <div class="table-wrap">
+        <table class="data-table auto-table" id="auto-table"></table>
+      </div>
+
+      <div id="auto-cards" class="company-grid auto-cards"></div>
+
+      <h3 class="sub-h">보험사별 다이렉트 공식 사이트</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="auto-site-table"></table>
+      </div>
+      <p class="source-line">공식 주소 확인: getcash(2026-08-17), 각 사 안내 페이지. 한화손보 구 다이렉트몰(hanwhadirect.com)은 사용하지 말고 hwgeneralins.com을 사용.</p>
+
+      <div class="link-grid" id="auto-links"></div>
+    </section>
+
+    <!-- ===================== 탭 6: 갱신 vs 비갱신 계산기 ===================== -->
+    <section class="panel-view" id="panel-calc" role="tabpanel" aria-label="갱신 vs 비갱신 계산기">
+      <div class="section-head">
+        <h2>📈 갱신 vs 비갱신 계산기</h2>
+        <span class="section-note">갱신형 누적 납입료 vs 비갱신형 고정 납입료 · 역전 시점</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <section class="panel">
+            <h3><span class="step">1</span>기본</h3>
+            <label class="field"><span>현재 나이</span><input type="number" id="calc-age" value="40" min="0" max="80" inputmode="numeric" /><em>세</em></label>
+            <label class="field"><span>비교 기간</span><input type="number" id="calc-years" value="30" min="5" max="60" inputmode="numeric" /><em>년</em></label>
+          </section>
+          <section class="panel">
+            <h3><span class="step">2</span>갱신형 (갱신 시 보험료 인상)</h3>
+            <label class="field"><span>초기 월 보험료</span><input type="number" id="calc-r-premium" value="25000" min="1000" step="1000" inputmode="numeric" /><em>원</em></label>
+            <label class="field"><span>갱신 주기</span><select id="calc-r-cycle"><option value="1">1년 (실손·3·4·5세대)</option><option value="3">3년 (2세대 선택형Ⅰ)</option><option value="5">5년</option></select></label>
+            <label class="field"><span>갱신 1회당 인상률</span><input type="number" id="calc-r-rate" value="8" min="0" max="50" step="0.5" inputmode="decimal" /><em>%</em></label>
+            <div class="preset-row">
+              <button type="button" class="preset" data-r-rate="5">+5%</button>
+              <button type="button" class="preset" data-r-rate="8">+8%</button>
+              <button type="button" class="preset" data-r-rate="12">+12%</button>
+              <button type="button" class="preset" data-r-rate="15">+15%</button>
+            </div>
+          </section>
+          <section class="panel">
+            <h3><span class="step">3</span>비갱신형 (고정 월 보험료)</h3>
+            <label class="field"><span>고정 월 보험료</span><input type="number" id="calc-n-premium" value="55000" min="1000" step="1000" inputmode="numeric" /><em>원</em></label>
+            <label class="field"><span>납입 기간</span><input type="number" id="calc-n-pay" value="20" min="1" max="60" inputmode="numeric" /><em>년</em></label>
+            <label class="field"><span>보장 만기(납입 후 유지)</span><input type="number" id="calc-n-until" value="100" min="40" max="110" inputmode="numeric" /><em>세</em></label>
+          </section>
+        </div>
+
+        <div class="calc-results">
+          <div class="kpi-grid" id="calc-kpis"></div>
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>누적 납입 보험료 비교</h3>
+              <div class="legend">
+                <span class="lg lg-r">갱신형</span>
+                <span class="lg lg-n">비갱신형</span>
+              </div>
+            </div>
+            <div id="calc-chart" class="svg-chart"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="calc-table"></table>
+          </div>
+          <p class="source-line" id="calc-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 탭 7: 금액 비교 & 상담 체크리스트 ===================== -->
+    <section class="panel-view" id="panel-quote" role="tabpanel" aria-label="금액 비교 및 상담 체크리스트">
+      <div class="section-head">
+        <h2>💰 금액 비교 & 상담 체크리스트</h2>
+        <span class="section-note">이 기기(localStorage)에만 저장</span>
+      </div>
+
+      <div class="notice-box small">
+        <b>🔒 개인정보 안내</b> · 입력하신 견적·메모는 이 기기 브라우저에만 저장되며 GitHub/외부 서버로 전송되지 않습니다. 고객 이름·연락처 등 민감한 개인정보는 입력하지 마세요.
+      </div>
+
+      <!-- 견적 비교 보드 -->
+      <section class="quote-board" aria-labelledby="h-quote">
+        <div class="qb-top">
+          <div class="qb-case-bar">
+            <label for="qb-case-select" class="sr-only">상담 케이스 선택</label>
+            <select id="qb-case-select" class="select-case"></select>
+            <button type="button" class="btn btn-primary btn-sm" id="qb-case-add">＋ 새 케이스</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="qb-case-rename">이름 변경</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="qb-case-delete">케이스 삭제</button>
+          </div>
+          <div class="qb-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="qb-export">⬇ JSON 내보내기</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="qb-import-btn">⬆ JSON 불러오기</button>
+            <input type="file" id="qb-import-file" accept="application/json,.json" hidden />
+            <button type="button" class="btn btn-primary btn-sm" id="qb-print">🖨 인쇄 / PDF</button>
+          </div>
+        </div>
+
+        <div class="qb-case-meta">
+          <label class="field"><span>케이스 이름</span><input type="text" id="qb-case-name" maxlength="60" /></label>
+          <label class="field"><span>상품군</span>
+            <select id="qb-case-group">
+              <option value="실손">실손</option>
+              <option value="암">암</option>
+              <option value="건강·종합">건강·종합</option>
+              <option value="자동차">자동차</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+          <label class="field wide"><span>기준 (나이·성별·조건 메모)</span><input type="text" id="qb-case-profile" maxlength="120" placeholder="예: 40세 남성 · 5세대 실손 · 기본+특약1+2" /></label>
+          <label class="field wide"><span>케이스 메모</span><input type="text" id="qb-case-memo" maxlength="200" placeholder="상담 배경·요청사항" /></label>
+        </div>
+
+        <div class="qb-add-row">
+          <h3>＋ 견적 행 추가</h3>
+          <div class="qb-form">
+            <label class="field"><span>보험사</span><input type="text" id="qf-company" list="company-list" placeholder="예: 삼성화재" /></label>
+            <label class="field"><span>상품명</span><input type="text" id="qf-product" placeholder="예: 5세대 실손(기본+특약1+2)" /></label>
+            <label class="field"><span>월 보험료</span><input type="number" id="qf-premium" min="0" step="100" inputmode="numeric" placeholder="원" /><em>원</em></label>
+            <label class="field"><span>납입기간</span><input type="number" id="qf-pay" min="0" max="100" value="20" inputmode="numeric" /><em>년</em></label>
+            <label class="field"><span>보장만기</span><input type="text" id="qf-term" placeholder="예: 100세 / 종신 / 1년 갱신" /></label>
+            <label class="field"><span>갱신 구조</span>
+              <select id="qf-renew"><option value="비갱신형">비갱신형</option><option value="갱신형">갱신형</option><option value="무해지">무해지(저해지) 환급형</option><option value="간편">간편심사</option></select>
+            </label>
+            <label class="field"><span>심사·가입 유형</span>
+              <select id="qf-uw">
+                <option value="건강체(표준체)">건강체(표준체)</option>
+                <option value="건강우량(건강할인)">건강우량(건강할인)</option>
+                <option value="유병력자 3.10.10">유병력자 3.10.10</option>
+                <option value="유병력자 3.5.5">유병력자 3.5.5</option>
+                <option value="유병력자 3.3.5">유병력자 3.3.5</option>
+                <option value="유병력자 3.2.5">유병력자 3.2.5</option>
+                <option value="유병력자 3.1.5">유병력자 3.1.5</option>
+                <option value="유병력자 3.0.5">유병력자 3.0.5</option>
+                <option value="유병력자(기타)">유병력자(기타)</option>
+                <option value="유병력자 실손">유병력자 실손</option>
+              </select>
+            </label>
+            <label class="field wide"><span>핵심 보장 요약</span><input type="text" id="qf-coverage" placeholder="예: 일반암 5,000만 · 유사암 1,000만 · 암주요치료비 연 3회" /></label>
+            <label class="field wide"><span>비고</span><input type="text" id="qf-note" placeholder="예: 표준체 할인 반영 전, 감액 1년" /></label>
+          </div>
+          <div class="qb-form-actions">
+            <button type="button" class="btn btn-primary" id="qf-add">견적 행 추가</button>
+            <button type="button" class="btn btn-ghost" id="qf-cancel" hidden>수정 취소</button>
+            <button type="button" class="btn btn-ghost" id="qb-sample">예시 데이터 불러오기</button>
+          </div>
+        </div>
+
+        <datalist id="company-list"></datalist>
+
+        <div class="qb-filter-row">
+          <div class="segmented" id="qb-filter" role="radiogroup" aria-label="심사 유형 필터">
+            <button type="button" class="seg is-active" data-qf="all" role="radio" aria-checked="true">전체</button>
+            <button type="button" class="seg" data-qf="health" role="radio" aria-checked="false">건강체·우량</button>
+            <button type="button" class="seg" data-qf="simple" role="radio" aria-checked="false">유병력자(간편)</button>
+          </div>
+          <span class="sample-flag" id="qb-sample-flag" hidden>예시 데이터 — 실제 견적으로 수정하세요</span>
+        </div>
+
+        <div id="qb-summary" class="qb-summary"></div>
+
+        <div class="table-wrap">
+          <table class="data-table quote-table" id="qb-table"></table>
+        </div>
+        <p class="empty-state" id="qb-empty" hidden>이 케이스에 견적 행이 없습니다. 위 ‘견적 행 추가’에서 입력하거나 ‘예시 데이터 불러오기’를 눌러 보세요.</p>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>월 보험료 막대 비교</h3>
+            <div class="legend">
+              <span class="lg lg-health">건강체·우량</span>
+              <span class="lg lg-simple">유병력자(간편)</span>
+            </div>
+          </div>
+          <div id="qb-chart" class="bar-list" role="img" aria-label="견적 월 보험료 막대 비교"></div>
+        </div>
+      </section>
+
+      <!-- 상담 체크리스트 -->
+      <section class="checklist-section" aria-labelledby="h-checklist">
+        <div class="section-head">
+          <h2 id="h-checklist">📋 고객 상담용 체크리스트</h2>
+          <span class="section-note" id="cl-progress">0 / 0</span>
+        </div>
+        <div class="cl-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="cl-reset">전체 초기화</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="cl-export">⬇ 체크리스트 JSON 내보내기</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="cl-import-btn">⬆ 불러오기</button>
+          <input type="file" id="cl-import-file" accept="application/json,.json" hidden />
+          <button type="button" class="btn btn-primary btn-sm" id="cl-print">🖨 인쇄</button>
+        </div>
+        <div id="cl-groups" class="cl-groups"></div>
+        <label class="field wide cl-memo"><span>상담 메모</span><textarea id="cl-memo" rows="4" placeholder="고객 상황, 비교 결과, 다음 상담 때 확인할 것…"></textarea></label>
+      </section>
+    </section>
+
+    <!-- 공식 검증 링크 -->
+    <section class="official-section" aria-labelledby="h-official">
+      <div class="section-head">
+        <h2 id="h-official">🔗 공식 검증 링크</h2>
+        <span class="section-note">실제 조회·가입은 공식 창구에서</span>
+      </div>
+      <div class="link-grid" id="official-links"></div>
+      <p class="source-line">모든 공시·보도자료 출처와 기준일은 각 탭 하단 및 <a href="#sources">출처 목록</a>에서 확인할 수 있습니다.</p>
+    </section>
+
+    <section id="sources" class="sources-section">
+      <h3 class="sub-h">📚 출처 및 기준일 (2026-12-21 확인)</h3>
+      <ol id="source-list" class="source-list"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>보험사 상품 종합 비교 · <a href="https://leedongx3-commits.github.io/">통합 포털 홈</a> · 서버비 0원 (GitHub Pages) · 개인정보·고객정보 0건</p>
+    <p class="footer-sub">입력한 견적·체크리스트·테마 설정은 이 기기의 브라우저(localStorage)에만 저장됩니다. 공시·상품구조 참고용이며 보험 모집·중개·권유가 아닙니다.</p>
+  </footer>
+
+  <!-- modal -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <h3 id="modal-title">—</h3>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+  <script src="data.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

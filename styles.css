@@ -180,12 +180,14 @@ a:hover { text-decoration: underline; }
 .app-card.ac-sky    { --ac: #0284c7; --ac-soft: rgba(2, 132, 199, 0.13); }
 .app-card.ac-rose   { --ac: #e11d48; --ac-soft: rgba(225, 29, 72, 0.12); }
 .app-card.ac-fuchsia { --ac: #c026d3; --ac-soft: rgba(192, 38, 211, 0.12); }
+.app-card.ac-teal { --ac: #0d9488; --ac-soft: rgba(13, 148, 136, 0.13); }
 html[data-theme="dark"] .app-card.ac-violet { --ac: #a5b4fc; }
 html[data-theme="dark"] .app-card.ac-amber  { --ac: #fcd34d; }
 html[data-theme="dark"] .app-card.ac-emerald { --ac: #6ee7b7; }
 html[data-theme="dark"] .app-card.ac-sky    { --ac: #7dd3fc; }
 html[data-theme="dark"] .app-card.ac-rose   { --ac: #fda4af; }
 html[data-theme="dark"] .app-card.ac-fuchsia { --ac: #f0abfc; }
+html[data-theme="dark"] .app-card.ac-teal { --ac: #5eead4; }
 
 /* 카드 개수가 홀수일 때 마지막 카드는 한 줄을 채워 정렬을 맞춘다 */
 .app-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
