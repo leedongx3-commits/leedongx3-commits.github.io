@@ -152,7 +152,8 @@
       var r = D.simpleSilson[id][40][gender] || D.simpleSilson[id][40].M;
       return { id: id, v: (r[0] + r[1]) / 2 };
     }).sort(function (x, y) { return x.v - y.v; });
-    var idx = 0; for (var i = 0; i < vals.length; i++) if (vals[i].id === companyId) idx = i;
+    var idx = -1; for (var i = 0; i < vals.length; i++) if (vals[i].id === companyId) idx = i;
+    if (idx < 0) return 0.5;
     return vals.length > 1 ? idx / (vals.length - 1) : 0.5;
   }
 
@@ -451,6 +452,9 @@
       if (!rows.length) return;
       any = true;
       rows.sort(function (a, b) { return rowSortValue(a, uw) - rowSortValue(b, uw); });
+      var expandedMap = icState.expanded || {};
+      var collapsed = (group === 'all' && !expandedMap[g] && rows.length > 8);
+      var shown = collapsed ? rows.slice(0, 8) : rows;
 
       // heading
       var head = document.createElement('div');
@@ -468,15 +472,18 @@
         (showBoth ? '<th>건강체(표준체)</th><th>유병력자(간편)</th>' : '<th>' + (g === 'auto' ? '다이렉트 절감 참고' : '월 보험료') + '</th>') +
         '<th>기준·근거</th><th>액션</th></tr></thead><tbody>';
 
+      function primaryOf(r) { return (uw === 'simple' ? r.simple : (uw === 'both' ? (r.health || r.simple) : r.health)) || r.health || r.simple; }
+      var firstOfficial = -1;
+      for (var fi = 0; fi < shown.length; fi++) { if (primaryOf(shown[fi]) && primaryOf(shown[fi]).tier !== 'est') { firstOfficial = fi; break; } }
       var chartItems = [];
-      rows.forEach(function (r, idx) {
+      shown.forEach(function (r, idx) {
         var comp = companyById(r.companyId);
-        var primary = (uw === 'simple' ? r.simple : (uw === 'both' ? (r.health || r.simple) : r.health)) || r.health || r.simple;
+        var primary = primaryOf(r);
         var basis = primary ? primary.basis : '';
         var actBtn = '<button type="button" class="btn btn-ghost btn-sm js-actual" data-company="' + esc(r.companyName) + '" data-group="' + g + '" data-uw="' + (uw === 'both' ? 'health' : uw) + '">실제 금액 입력</button>';
         var linkBtn = comp && comp.official && comp.official.home ? '<a class="icon-link" href="' + esc(comp.official.home) + '" target="_blank" rel="noopener">공시실/홈</a>' : '';
-        html += '<tr class="' + (idx === 0 ? 'is-first' : '') + '">' +
-          '<td class="rank">' + (idx === 0 ? '🥇' : idx + 1) + '</td>' +
+        html += '<tr class="' + (idx === firstOfficial ? 'is-first' : '') + '">' +
+          '<td class="rank">' + (idx === firstOfficial ? '🥇' : (primary && primary.tier === 'est' ? '≈' : idx + 1)) + '</td>' +
           '<td><span class="co-name">' + esc(r.companyName) + '</span><span class="sub">' + esc(r.type) + '</span></td>' +
           '<td>' + esc(r.product) + (r.note ? '<span class="sub">' + esc(String(r.note).slice(0, 110)) + (String(r.note).length > 110 ? '…' : '') + '</span>' : '') + '</td>' +
           (showBoth ? '<td class="amt-cell">' + amountCell(r.health, 'health', r) + '</td><td class="amt-cell">' + amountCell(r.simple, 'simple', r) + '</td>'
@@ -493,6 +500,19 @@
       html += '</tbody></table>';
       tw.innerHTML = html;
       wrap.appendChild(tw);
+      if (group === 'all' && rows.length > 8) {
+        var expBtn = document.createElement('button');
+        expBtn.type = 'button';
+        expBtn.className = 'btn btn-ghost btn-sm';
+        expBtn.style.marginTop = '8px';
+        expBtn.textContent = collapsed ? ('이 그룹 전체 보기 (' + rows.length + '개사) ▾') : '접기 ▴';
+        expBtn.addEventListener('click', function () {
+          icState.expanded = icState.expanded || {};
+          icState.expanded[g] = !expandedMap[g];
+          renderInstant();
+        });
+        wrap.appendChild(expBtn);
+      }
 
       // chart for this group
       var maxV = 0; chartItems.forEach(function (it) { if (it.a) maxV = Math.max(maxV, it.a.value); });
@@ -501,7 +521,7 @@
       chartWrap.innerHTML = '<div class="chart-head"><h3>' + groupTitles[g].replace(/^[^ ]+ /, '') + ' 순위 막대차트</h3><span class="muted">' +
         (g === 'auto' ? '대면 대비 절감률(%)' : '월 보험료(원) · 막대가 짧을수록 저렴') + '</span></div><div class="bar-list"></div>';
       var bl = chartWrap.querySelector('.bar-list');
-      chartItems.sort(function (a, b) { return a.a.value - b.a.value; }).slice(0, 16).forEach(function (it) {
+      chartItems.sort(function (a, b) { return a.a.value - b.a.value; }).slice(0, group === 'all' && collapsed ? 8 : 16).forEach(function (it) {
         var w = maxV ? Math.max(3, it.a.value / maxV * 100) : 3;
         var rowEl = document.createElement('div');
         rowEl.className = 'bar-row';
@@ -520,7 +540,7 @@
         var sc = document.createElement('div');
         sc.className = 'sum-card';
         var shortG = { silson: '실손', cancer: '암보험', health: '건강·종합', auto: '자동차 참고' }[g];
-        sc.innerHTML = '<span class="muted">' + shortG + ' 최저 표시</span> <b>' + esc(pick.companyName) + '</b> ' + esc(pa.display) +
+        sc.innerHTML = '<span class="muted">' + shortG + ' ' + (pa.tier === 'est' ? '참고 최저' : '공시·실제 입력 최저') + '</span> <b>' + esc(pick.companyName) + '</b> ' + esc(pa.display) +
           ' <span class="badge ' + (pa.tier === 'actual' ? 'badge-actual' : pa.tier === 'official' ? 'badge-official' : 'badge-est') + '">' + (pa.tier === 'actual' ? '🟢 실제 입력' : pa.tier === 'official' ? '🔵 공시 기준' : '🟡 추정') + '</span>';
         summary.appendChild(sc);
       }
