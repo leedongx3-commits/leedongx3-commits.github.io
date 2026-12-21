@@ -5,6 +5,11 @@
 (function () {
   'use strict';
 
+  // 콘솔 오류 수집(검증용) — 화면에는 표시하지 않음
+  window.__insErrors = window.__insErrors || [];
+  window.addEventListener('error', function (e) { window.__insErrors.push(String((e && e.message) || e)); });
+  window.addEventListener('unhandledrejection', function (e) { window.__insErrors.push('rejection: ' + ((e && e.reason) || '')); });
+
   var D = window.INS_DATA;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -108,7 +113,8 @@
   var SIMPLE_NAMES = {
     nhfire: 'NH농협손해보험', shinhanEZ: '신한EZ손해보험', nhli: 'NH농협생명', lotteins: '롯데손해보험',
     heungkukfire: '흥국화재', samsunglife: '삼성생명', meritzfire: '메리츠화재', hyundai: '현대해상',
-    hanwhafire: '한화손해보험', kb: 'KB손해보험', db: 'DB손해보험', samsungfire: '삼성화재'
+    hanwhafire: '한화손해보험', kb: 'KB손해보험', db: 'DB손해보험', samsungfire: '삼성화재',
+    shinhanlife: '신한라이프', miraeasset: '미래에셋생명', hanwhalife: '한화생명', kyobolifeplanet: '교보라이프플래닛생명', dongyang: '동양생명'
   };
 
   /* ---- 확률·추정 도우미 (모두 '참고 범위(추정)' 배지로 표시) ---- */
@@ -844,7 +850,8 @@
     t.innerHTML = '<thead><tr><th>세대</th><th>판매 시기</th><th>급여 자기부담</th><th>비급여 자기부담</th><th>갱신주기</th><th>재가입 주기</th><th>보장한도·특징</th></tr></thead><tbody>' +
       D.silsonGenerations.map(function (g) {
         var cls = g.gen === '5세대' ? ' style="background:var(--accent-soft)"' : '';
-        return '<tr' + cls + '><td><b>' + g.gen + '</b><span class="sub">' + g.alias + '</span></td><td>' + g.period + '</td><td>' + g.benefitSelf + '</td><td>' + g.nonBenefitSelf + '</td><td>' + g.renew + '</td><td>' + g.rejoin + '</td>' +
+        var al = String(g.alias || '').replace(g.gen, '').trim();
+        return '<tr' + cls + '><td><b>' + g.gen + '</b>' + (al ? '<span class="sub">' + al + '</span>' : '') + '</td><td>' + g.period + '</td><td>' + g.benefitSelf + '</td><td>' + g.nonBenefitSelf + '</td><td>' + g.renew + '</td><td>' + g.rejoin + '</td>' +
           '<td>' + g.limit + '<span class="sub">할인·할증: ' + g.discount + '</span><span class="sub">' + g.note + '</span></td></tr>';
       }).join('') + '</tbody>';
     $('#silson-gen-source').innerHTML = '출처: 금융위원회(2026-05-06)·생명보험협회 공시실·손사인(금감원 2026-06-03 대조)·금융위(2016-12-20). 4세대 판매 종료: 2026-05-05.';
@@ -898,11 +905,12 @@
     cst.innerHTML = '<thead><tr><th>보험사</th><th>업권</th><th>5세대 실손</th><th>유병력자 실손 40세 남</th><th>비교·가입 경로</th></tr></thead><tbody>' +
       D.companies.filter(function (c) { return c.type === '손보' ? true : true; }).map(function (c) {
         if (c.type === '생보' && !c.silson5 && !D.simpleSilson[c.id]) return '';
-        var s = D.simpleSilson[c.id] ? D.simpleSilson[c.id][40].M : null;
+        var sArr = D.simpleSilson[c.id] ? D.simpleSilson[c.id][40].M : null;
+        var sText = sArr ? (sArr[0] === sArr[1] ? won(sArr[0]) : won(sArr[0]) + '~' + won(sArr[1])) : '—';
         var links = '';
         if (c.official && c.official.home) links += '<a href="' + esc(c.official.home) + '" target="_blank" rel="noopener">홈</a>';
         links += ' · <a href="https://e-insmarket.or.kr/" target="_blank" rel="noopener">보험다모아</a>';
-        return '<tr><td><span class="co-name">' + esc(c.name) + '</span></td><td>' + c.type + '</td><td>' + (c.silson5 ? '✅ 판매' : '—') + '</td><td class="num">' + (s ? won(s) : '—') + '</td><td>' + links + '</td></tr>';
+        return '<tr><td><span class="co-name">' + esc(c.name) + '</span></td><td>' + c.type + '</td><td>' + (c.silson5 ? '✅ 판매' : '—') + '</td><td class="num">' + sText + '</td><td>' + links + '</td></tr>';
       }).join('') + '</tbody>';
 
     // links
