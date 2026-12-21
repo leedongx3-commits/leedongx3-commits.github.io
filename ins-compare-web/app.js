@@ -177,6 +177,7 @@
     var wantGroup = groupMap[groupKey];
     var hits = [];
     (store.cases || []).forEach(function (c) {
+      if (c.isSample) return; // 예시 데이터는 '실제 입력'으로 쓰지 않음
       if (wantGroup && c.group !== wantGroup) return;
       var pp = parseProfile(c.profile);
       var rAge = null, rGen = null;
@@ -241,7 +242,7 @@
     var mid = rng.lo + p * (rng.hi - rng.lo);
     var bandLo = Math.max(rng.lo * 0.6, mid * 0.9), bandHi = Math.min(rng.hi * 1.4, mid * 1.1);
     return estAmount(bandLo, bandHi, '원',
-      '공시 5세대 실손 연령·성별 범위(' + won(rng.lo) + '~' + won(rng.hi) + ')에 이 회사 유병력자 실손 40세 위치를 적용한 추정 · 실제 보험료는 보험다모아/설계 전산 확인',
+      '공시 범위(' + won(rng.lo) + '~' + won(rng.hi) + ')에 이 회사 유병력자 40세 위치를 적용한 추정 · 보험다모아/설계 전산 확인',
       '5세대 실손의료보험(기본+특약1+2)');
   }
 
@@ -265,7 +266,7 @@
         'kcdSimple', '유병력자 실손의료보험(간편심사)');
     }
     return estAmount(lo * 0.92, hi * 1.08, '원',
-      '유병력자 실손 공시 30·40·50세 금액을 연령 보간/외삽한 추정(±8%) · 실제 보험료는 보험다모아/설계 전산 확인',
+      '유병력자 실손 30·40·50세 공시 보간/외삽(±8%) 추정 · 보험다모아/설계 전산 확인',
       '유병력자 실손의료보험(간편심사)');
   }
 
@@ -292,12 +293,12 @@
     if (ex) {
       var v = ex.premium * f;
       return estAmount(v * 0.88, v * 1.12, '원',
-        '보험다모아 공시(40세 남 ' + won(ex.premium) + ', 일반암 1,000만·비갱신 80세만기·20년납)에 연령·성별 계수를 적용한 추정 · 실제 조회 필요',
+        '보험다모아 공시(40세 남 ' + won(ex.premium) + ')의 연령·성별 환산 추정 · 보험다모아 확인',
         ex.product);
     }
     var r = D.cancerRange40M;
     return estAmount(r.lo * f, r.hi * f, '원',
-      '보험다모아 공시 범위(40세 남 ' + won(r.lo) + '~' + won(r.hi) + ', 일반암 1,000만·비갱신 80세만기·20년납)를 연령·성별로 환산한 참고 범위 · 이 회사 공시 금액은 보험다모아/공시실 확인',
+      '보험다모아 40세 남 공시 범위(' + won(r.lo) + '~' + won(r.hi) + ')의 연령·성별 환산 추정 · 보험다모아/공시실 확인',
       '암보험(일반암 진단비 1,000만 기준)');
   }
   function cancerSimpleAmount(company, age, gender, healthAmt) {
@@ -311,7 +312,7 @@
     }
     var lo = healthAmt.lo * 1.15, hi = healthAmt.hi * 1.45;
     return estAmount(lo, hi, '원',
-      '건강체 기준에 유병자 할증 공개 사례(11.2%~44.6% — 뱅크샐러드 2026-07·금감원 2024)를 적용한 추정 · 보험사 공시 없음',
+      '건강체 기준 × 유병자 할증 11~45% 공개 사례 적용 추정(뱅크샐러드·금감원) · 보험사 공시 없음',
       '암보험(간편심사 3.2.5~3.5.5)');
   }
 
@@ -323,7 +324,7 @@
     var f = cancerAgeFactor(age) / cancerAgeFactor(50) * (gender === 'F' ? 1.6 : 1);
     var c = base50M * f;
     return estAmount(c * 0.85, c * 1.15, '원',
-      (uwKind === 'simple' ? '금감원 공개 사례(50세 남·5,000만·20년만기 전기납 간편 96,550원)' : '금감원 공개 사례(50세 남·5,000만·20년만기 전기납 일반 66,800원)') + '를 연령·성별로 환산한 광범위 참고치 · 회사별 공시 없음 → 설계 조회 필요',
+      (uwKind === 'simple' ? '금감원 공개 사례(50세 남 간편 96,550원)' : '금감원 공개 사례(50세 남 일반 66,800원)') + ' 연령·성별 환산 광범위 참고치 · 회사별 공시 없음 → 설계 조회 필요',
       (company.health && company.health.product) || '건강·종합보험');
   }
 
@@ -338,7 +339,7 @@
         'kpubTerms', company.auto.name);
     }
     return estAmount(16.8, 22.3, '%',
-      '업계 공시 평균 대면 대비 다이렉트 절감률 16.8~22.3%(약 19%) · 이 회사 공시 절감률 없음 → 견적 조회 필요',
+      '업계 평균 다이렉트 절감률 16.8~22.3%(약 19%) · 회사 공시 없음 → 견적 조회 필요',
       company.auto.name);
   }
 
